@@ -1,0 +1,42 @@
+plugins {
+    id 'java'
+    id 'java-gradle-plugin'
+    id 'maven-publish'
+    id 'com.gradle.plugin-publish' version '1.3.1'
+}
+
+group = 'com.ram.generator.sbom'
+version = '1.0.0'
+
+repositories {
+    mavenCentral()
+    gradlePluginPortal()
+}
+
+dependencies {
+    implementation localGroovy()
+    implementation gradleApi()
+    implementation 'com.fasterxml.jackson.core:jackson-core:2.15.2'
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.15.2'
+    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+    useJUnitPlatform()
+}
+
+gradlePlugin {
+    website = 'https://github.com/devRamsheed'
+    vcsUrl = 'https://github.com/devRamsheed/sbom-csv-gradle-plugin'
+    plugins {
+        sbomPlugin {
+            id = 'com.ram.generator.sbom'
+            implementationClass = 'com.ram.generator.sbom.SbomCsvPlugin'
+            displayName = 'SBOM CSV Generator'
+            description = 'Generates CSV from CycloneDX SBOM JSON files.'
+            tags = ['sbom', 'csv', 'reporting']
+        }
+    }
+}
